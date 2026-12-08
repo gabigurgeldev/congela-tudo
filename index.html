@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congela Tudo — O Método de 1 Dia Pra Comer Bem a Semana Inteira</title>
+    <meta name="description" content="Pare de gastar R$1.200/mês com delivery. Aprenda o método que transforma 1 domingo em 7 dias de comida caseira congelada. 60+ receitas testadas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E85D2A;
+            --primary-dark: #C94A1A;
+            --primary-light: #FF7A47;
+            --secondary: #1B5E20;
+            --secondary-light: #2E7D32;
+            --accent: #FFB300;
+            --dark: #0F0F0F;
+            --dark-soft: #1A1A2E;
+            --gray: #6B7280;
+            --gray-light: #F8FAFC;
+            --white: #FFFFFF;
+            --danger: #EF4444;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .text-center { text-align: center; }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(25deg); }
+            100% { transform: translateX(100%) rotate(25deg); }
+        }
+        @keyframes count-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--dark-soft) 100%);
+            color: var(--white);
+            padding: 12px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        .top-bar .live-viewers {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background: #22C55E;
+            border-radius: 50%;
+            position: relative;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #22C55E;
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            padding: 80px 0 100px;
+            background: linear-gradient(160deg, #FFF8F3 0%, #FFF1E8 30%, #FFE8D6 60%, #FFDFC4 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 700px; height: 700px;
+            top: -300px; right: -200px;
+            background: radial-gradient(circle, rgba(232,93,42,0.1) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            bottom: -200px; left: -150px;
+            background: radial-gradient(circle, rgba(255,179,0,0.08) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 4.5vw, 56px);
+            font-weight: 900;
+            line-height: 1.12;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #4B5563;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .hero-cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 20px 44px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(232,93,42,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(232,93,42,0.5);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(60deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%);
+            animation: shimmer 4s infinite;
+        }
+
+        .btn-sub-text {
+            font-size: 13px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-sub-text span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hero-mockup {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-mockup img {
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            border-radius: var(--radius);
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-mockup::before {
+            content: '';
+            position: absolute;
+            width: 110%; height: 110%;
+            background: radial-gradient(circle, rgba(232,93,42,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* ===== SOCIAL STRIP ===== */
+        .social-strip {
+            background: var(--white);
+            padding: 32px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .strip-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .strip-item strong {
+            color: var(--dark);
+            font-size: 22px;
+        }
+
+        /* ===== PAIN SECTION ===== */
+        .pain-section {
+            padding: 100px 0;
+            background: var(--white);
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+        .pain-card {
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            border-left: 4px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .pain-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--danger), #FF8A65);
+            transition: var(--transition);
+        }
+        .pain-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .pain-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .pain-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .pain-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.65;
+        }
+
+        .callout-box {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            border: 2px solid rgba(255,179,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .callout-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,179,0,0.03) 10px,
+                rgba(255,179,0,0.03) 20px
+            );
+        }
+        .callout-box p { font-size: 18px; font-weight: 600; color: var(--dark); position: relative; }
+        .callout-box .big-number {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--danger);
+            display: block;
+            margin: 12px 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ===== AGITATION ===== */
+        .agitation {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-soft) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .agitation::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cost-comparison {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            align-items: center;
+            margin: 48px auto;
+            max-width: 700px;
+            position: relative;
+        }
+        .cost-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .cost-box:hover { transform: scale(1.03); }
+        .cost-box.bad { border-color: rgba(239,68,68,0.3); }
+        .cost-box.good { border-color: rgba(34,197,94,0.3); }
+        .cost-box .label {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.7;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .cost-box .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+        }
+        .cost-box.bad .price { color: var(--danger); }
+        .cost-box.good .price { color: #22C55E; }
+        .cost-box .period { font-size: 14px; opacity: 0.5; margin-top: 4px; }
+        .cost-vs {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--accent);
+            background: rgba(255,179,0,0.15);
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .agitation-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 32px auto;
+            text-align: left;
+        }
+        .agitation-list li {
+            padding: 12px 0 12px 36px;
+            position: relative;
+            font-size: 16px;
+            opacity: 0.85;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .agitation-list li::before {
+            content: '\2717';
+            position: absolute;
+            left: 0;
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .highlight-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 40px;
+        }
+
+        /* ===== SOLUTION ===== */
+        .solution {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #F0FDF4 0%, #ECFDF5 50%, #F0FDF4 100%);
+            position: relative;
+        }
+
+        .method-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+            position: relative;
+        }
+        .method-steps::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 0;
+            border-radius: 2px;
+        }
+        .method-step {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+        .method-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 16px rgba(232,93,42,0.3);
+        }
+        .method-step h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .method-step p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== VALUE STACK ===== */
+        .value-stack {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .products-container {
+            margin-top: 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .product-item {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 32px;
+            align-items: center;
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .product-item:hover {
+            border-color: rgba(232,93,42,0.15);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            transform: translateX(4px);
+        }
+        .product-item.featured {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border: 2px solid rgba(232,93,42,0.2);
+            padding: 36px 32px;
+        }
+        .product-item.featured .product-mockup img {
+            transform: scale(1.05);
+        }
+
+        .product-mockup {
+            width: 220px;
+            height: 180px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: rgba(232,93,42,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-mockup img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .product-info { text-align: left; }
+        .product-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .product-tag.bonus {
+            background: var(--secondary);
+        }
+        .product-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .product-info p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+        .product-value {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .product-value .original {
+            text-decoration: line-through;
+            color: var(--gray);
+            opacity: 0.6;
+        }
+        .product-value .included {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ===== PREVIEW ===== */
+        .preview-section {
+            padding: 100px 0;
+            background: var(--gray-light);
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .preview-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+        .preview-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+        .preview-card-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+        .preview-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .preview-card:hover .preview-card-img img {
+            transform: scale(1.08);
+        }
+        .preview-card-caption {
+            padding: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        /* ===== SOCIAL PROOF ===== */
+        .social-proof {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--secondary) 0%, #14532D 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .social-proof::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c-5.52 0-10-4.48-10-10S14.48 0 20 0s10 4.48 10 10-4.48 10-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+            position: relative;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 32px 20px;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        .stat-source {
+            font-size: 11px;
+            opacity: 0.4;
+            margin-top: 10px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-heading {
+            margin-top: 72px;
+            margin-bottom: 36px;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            position: relative;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: left;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-4px);
+        }
+        .testimonial-card.community {
+            background: rgba(255,179,0,0.12);
+            border-color: rgba(255,179,0,0.25);
+        }
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #FF8F00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+        .testimonial-avatar.whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--white);
+        }
+        .testimonial-name { font-weight: 700; font-size: 16px; }
+        .testimonial-verified { font-size: 12px; opacity: 0.6; display: flex; align-items: center; gap: 4px; }
+        .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.65;
+            opacity: 0.9;
+        }
+        .testimonial-text strong { color: var(--accent); }
+        .testimonial-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            opacity: 0.5;
+            margin-top: 14px;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            padding: 100px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .price-anchor-list {
+            max-width: 560px;
+            margin: 48px auto 32px;
+        }
+        .price-anchor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 15px;
+        }
+        .price-anchor-item .item-name { color: var(--dark); font-weight: 500; }
+        .price-anchor-item .item-value {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .price-total-line {
+            display: flex;
+            justify-content: space-between;
+            max-width: 560px;
+            margin: 0 auto 48px;
+            padding: 16px 0;
+            font-size: 17px;
+            font-weight: 700;
+            border-top: 2px solid var(--dark);
+        }
+        .price-total-line .total-value {
+            text-decoration: line-through;
+            color: var(--danger);
+        }
+
+        .price-box {
+            max-width: 480px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+            border-radius: 24px;
+            padding: 56px 48px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+            border-radius: 26px;
+            z-index: -1;
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+        }
+        .price-box::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+            border-radius: 22px;
+            z-index: -1;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: var(--danger);
+            color: var(--white);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .from-price {
+            font-size: 16px;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+        .from-price span { text-decoration: line-through; }
+        .final-price {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        .final-price .currency {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+        .final-price .amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 96px;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .installment {
+            font-size: 15px;
+            opacity: 0.6;
+            margin-bottom: 32px;
+        }
+
+        .price-box .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 22px;
+            font-size: 18px;
+        }
+
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .security-badges .badge {
+            font-size: 13px;
+            opacity: 0.6;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .price-compare-text {
+            margin-top: 32px;
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== GUARANTEE ===== */
+        .guarantee {
+            padding: 80px 0;
+            background: var(--gray-light);
+        }
+        .guarantee-box {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 2px solid #D1FAE5;
+        }
+        .guarantee-seal {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22C55E, #16A34A);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(34,197,94,0.3);
+        }
+        .guarantee-seal .days {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .guarantee-seal .text {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .guarantee-content h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+        .guarantee-content p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 100px 0;
+            background: var(--white);
+        }
+        .faq-list {
+            max-width: 700px;
+            margin: 48px auto 0;
+            text-align: left;
+        }
+        .faq-item {
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .faq-question {
+            padding: 24px 0;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--primary);
+            transition: var(--transition);
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-item.active .faq-question::after {
+            content: '\2212';
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            top: -200px; right: -200px;
+            background: radial-gradient(circle, rgba(232,93,42,0.15), transparent 60%);
+            border-radius: 50%;
+        }
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .final-cta p {
+            font-size: 18px;
+            opacity: 0.7;
+            margin-bottom: 36px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--dark);
+            padding: 20px 48px;
+            border-radius: 60px;
+            font-size: 17px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(255,255,255,0.15);
+        }
+        .btn-white:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(255,255,255,0.25);
+        }
+        .urgency-text {
+            font-size: 13px;
+            opacity: 0.4;
+            margin-top: 20px !important;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 0;
+            background: #050505;
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer a:hover { color: var(--white); }
+
+        /* ===== PURCHASE POPUP ===== */
+        .purchase-popup {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            transform: translateX(-120%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            max-width: 360px;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .purchase-popup.show { transform: translateX(0); }
+        .popup-icon { font-size: 28px; }
+        .popup-text { font-size: 13px; line-height: 1.5; color: var(--dark); }
+        .popup-name { font-weight: 700; }
+        .popup-location { color: var(--gray); }
+        .popup-time { font-size: 11px; color: var(--gray); opacity: 0.7; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-cta-wrapper { align-items: center; }
+            .hero-subtitle { max-width: 100%; }
+            .method-steps { grid-template-columns: repeat(2, 1fr); }
+            .method-steps::before { display: none; }
+            .pain-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-item { grid-template-columns: 1fr; }
+            .product-mockup { width: 100%; height: 200px; }
+            .preview-grid { grid-template-columns: 1fr; }
+            .cost-comparison { grid-template-columns: 1fr; gap: 16px; }
+            .cost-vs { margin: 0 auto; }
+        }
+        @media (max-width: 600px) {
+            .hero { padding: 48px 0 64px; }
+            .hero h1 { font-size: 32px; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .method-steps { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .guarantee-box { grid-template-columns: 1fr; text-align: center; }
+            .guarantee-seal { margin: 0 auto; }
+            .price-box { padding: 40px 28px; }
+            .final-price .amount { font-size: 72px; }
+            .strip-items { gap: 24px; }
+            .btn-primary { padding: 18px 32px; font-size: 15px; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="live-viewers">
+                <span class="pulse-dot"></span>
+                <span><strong id="viewer-count">42</strong> pessoas vendo esta oferta agora</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div>
+                    <span class="hero-badge">Metodo Testado e Aprovado</span>
+                    <h1>Cozinhe <span>1 Unico Dia</span> e Coma Bem a <span>Semana Inteira</span></h1>
+                    <p class="hero-subtitle">
+                        O metodo passo a passo que vai acabar com o delivery caro, a comida sem gosto e a culpa de nao comer direito. <strong>60+ receitas</strong> que congelam perfeito e ficam prontas em minutos.
+                    </p>
+                    <div class="hero-cta-wrapper">
+                        <a href="#preco" class="btn-primary">QUERO COMER BEM GASTANDO MENOS</a>
+                        <div class="btn-sub-text">
+                            <span>&#128274; Pagamento seguro</span>
+                            <span>&#9889; Acesso imediato</span>
+                            <span>&#10004; Garantia 7 dias</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-mockup">
+                    <img src="images/mockup-ebook-principal.png" alt="E-book Congela Tudo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOCIAL STRIP ===== -->
+    <div class="social-strip">
+        <div class="container">
+            <div class="strip-items">
+                <div class="strip-item">
+                    <strong>60+</strong> receitas testadas
+                </div>
+                <div class="strip-item">
+                    <strong>4</strong> cardapios completos
+                </div>
+                <div class="strip-item">
+                    <strong>R$800</strong> economia/mes
+                </div>
+                <div class="strip-item">
+                    <strong>4-5h</strong> de preparo/semana
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PAIN SECTION ===== -->
+    <section class="pain-section">
+        <div class="container text-center">
+            <span class="section-label fade-in">O problema</span>
+            <h2 class="section-title fade-in">Voce se identifica com <span style="color:var(--primary)">alguma</span> dessas situacoes?</h2>
+            <p class="section-subtitle fade-in">Se marcou pelo menos uma, voce esta no lugar certo.</p>
+
+            <div class="pain-grid">
+                <div class="pain-card fade-in">
+                    <span class="icon">&#128553;</span>
+                    <h3>Exaustao diaria</h3>
+                    <p>Chega do trabalho destruido. A ultima coisa que quer e ficar 1 hora na cozinha. Resultado? Pede delivery. De novo.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <span class="icon">&#128184;</span>
+                    <h3>Dinheiro escorrendo</h3>
+                    <p>R$30 aqui, R$45 ali. No fim do mes, foram R$1.200 so de delivery e restaurante. Dinheiro que poderia estar na poupanca.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <span class="icon">&#127828;</span>
+                    <h3>Comida sem qualidade</h3>
+                    <p>Gordura, sodio, conservante. Voce sabe que ta comendo mal, mas parece que nao tem alternativa. Ou tem?</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <span class="icon">&#9200;</span>
+                    <h3>Zero tempo livre</h3>
+                    <p>Trabalho, casa, filhos, compromissos. Sobra quanto tempo pra cozinhar? Exato. Quase nada.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <span class="icon">&#128532;</span>
+                    <h3>Culpa e frustracao</h3>
+                    <p>Sabe que deveria comer melhor. Ja tentou meal prep mas desistiu na terca. Falta metodo, nao vontade.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <span class="icon">&#129335;</span>
+                    <h3>"Nao sei cozinhar direito"</h3>
+                    <p>Faz arroz e feijao, mas congela? Quanto tempo dura? O que pode e o que nao pode? Milhoes de duvidas.</p>
+                </div>
+            </div>
+
+            <div class="callout-box fade-in">
+                <p>O brasileiro medio gasta por mes com delivery e restaurante:</p>
+                <span class="big-number">R$ 1.200</span>
+                <p>Sao <strong>R$ 14.400 por ano</strong> que poderiam estar no seu bolso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AGITATION ===== -->
+    <section class="agitation">
+        <div class="container text-center">
+            <span class="section-label fade-in" style="color:var(--accent);">A realidade</span>
+            <h2 class="section-title fade-in" style="color:var(--white);">E se eu te disser que esse ciclo <span style="color:var(--accent);">nao precisa</span> continuar?</h2>
+            <p style="font-size:17px;opacity:0.7;max-width:650px;margin:0 auto;" class="fade-in">
+                Cada dia que passa sem um sistema de alimentacao organizado, voce esta literalmente <strong style="color:var(--accent)">queimando dinheiro</strong> e comprometendo sua saude.
+            </p>
+
+            <div class="cost-comparison fade-in">
+                <div class="cost-box bad">
+                    <div class="label">Delivery / Restaurante</div>
+                    <div class="price">R$ 1.200</div>
+                    <div class="period">por mes</div>
+                </div>
+                <div class="cost-vs">VS</div>
+                <div class="cost-box good">
+                    <div class="label">Comida congelada caseira</div>
+                    <div class="price">R$ 400</div>
+                    <div class="period">por mes</div>
+                </div>
+            </div>
+
+            <ul class="agitation-list fade-in">
+                <li>Delivery todo dia = R$1.200/mes no minimo</li>
+                <li>Comida industrializada cheia de sodio e conservantes</li>
+                <li>Energia zero depois de um dia puxado de trabalho</li>
+                <li>Quilos extras porque come o que e rapido, nao o que e saudavel</li>
+                <li>Frustracao de saber que poderia ser diferente</li>
+            </ul>
+
+            <p class="highlight-text fade-in">
+                Imagine economizar <strong>R$ 800 por mes</strong> comendo comida caseira todo dia, sem cozinhar na correria da semana.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="solution text-center">
+        <div class="container">
+            <span class="section-label fade-in">A solucao</span>
+            <h2 class="section-title fade-in">Apresentamos o <span style="color:var(--primary);">Congela Tudo</span></h2>
+            <p class="section-subtitle fade-in">O metodo completo de 1 dia pra comer bem a semana inteira. Sem correria, sem complicacao, sem desculpa.</p>
+
+            <img src="images/mockup-stack-combo.png" alt="Combo Congela Tudo" class="fade-in" style="max-width:500px;width:100%;margin:0 auto 48px;display:block;filter:drop-shadow(0 20px 50px rgba(0,0,0,0.15));">
+
+            <div class="method-steps">
+                <div class="method-step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Escolha o Cardapio</h3>
+                    <p>4 cardapios prontos (variado, economico, fit, familia). So escolher.</p>
+                </div>
+                <div class="method-step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Faca a Lista</h3>
+                    <p>Lista de compras pronta com estimativa de custo. Vai direto ao mercado.</p>
+                </div>
+                <div class="method-step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Cozinhe no Domingo</h3>
+                    <p>Cronograma hora a hora. Em 4-5 horas, toda a semana pronta.</p>
+                </div>
+                <div class="method-step fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Congele e Pronto</h3>
+                    <p>Tabelas de congelamento, validade e descongelamento. Nunca mais perde comida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUE STACK ===== -->
+    <section class="value-stack">
+        <div class="container text-center">
+            <span class="section-label fade-in">O que voce recebe</span>
+            <h2 class="section-title fade-in">Olha <span style="color:var(--primary);">tudo</span> que esta incluso:</h2>
+            <p class="section-subtitle fade-in">Mais de R$279 em conteudo por um preco que cabe no bolso.</p>
+
+            <div class="products-container">
+                <div class="product-item featured fade-in">
+                    <div class="product-mockup">
+                        <img src="images/mockup-ebook-principal.png" alt="E-book Congela Tudo">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag">Produto Principal</span>
+                        <h3>E-book Congela Tudo</h3>
+                        <p>60+ receitas testadas que congelam perfeito, 4 cardapios semanais completos, cronograma de preparo hora a hora, lista de compras com preco estimado, calculadora de economia e guia completo de congelamento.</p>
+                        <div class="product-value"><span class="original">R$ 97</span> &#8212; <span class="included">Incluso</span></div>
+                    </div>
+                </div>
+
+                <div class="product-item fade-in">
+                    <div class="product-mockup">
+                        <img src="images/mockup-order-bumps.png" alt="Check-list" style="object-position:left center;">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag bonus">Bonus 1</span>
+                        <h3>Check-list: O Que Congela e O Que Nao Congela</h3>
+                        <p>PDF imprimivel pra colar na geladeira. Tabela com 52 alimentos, tempo de validade de cada um, regras de ouro do congelamento. Nunca mais perde comida.</p>
+                        <div class="product-value"><span class="original">R$ 29</span> &#8212; <span class="included">Incluso</span></div>
+                    </div>
+                </div>
+
+                <div class="product-item fade-in">
+                    <div class="product-mockup">
+                        <img src="images/mockup-order-bumps.png" alt="Planner Semanal" style="object-position:center;">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag bonus">Bonus 2</span>
+                        <h3>Planner Semanal + Lista de Compras Inteligente</h3>
+                        <p>Planner preenchivel com cardapio da semana, ordem de preparo, lista de compras por categoria (proteina, hortifruti, mercearia) com coluna de preco e controle de freezer.</p>
+                        <div class="product-value"><span class="original">R$ 39</span> &#8212; <span class="included">Incluso</span></div>
+                    </div>
+                </div>
+
+                <div class="product-item fade-in">
+                    <div class="product-mockup">
+                        <img src="images/mockup-order-bumps.png" alt="Pack Air Fryer" style="object-position:right center;">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag bonus">Bonus 3</span>
+                        <h3>Pack Air Fryer &#8212; 30 Receitas + Tabela de Tempos</h3>
+                        <p>30 receitas exclusivas pra air fryer: direto do freezer, reaquecimento perfeito e receitas bonus. Tabela mestre com tempo e temperatura de 20 itens congelados.</p>
+                        <div class="product-value"><span class="original">R$ 47</span> &#8212; <span class="included">Incluso</span></div>
+                    </div>
+                </div>
+
+                <div class="product-item fade-in">
+                    <div class="product-mockup">
+                        <img src="images/mockup-order-bumps.png" alt="Cardapio Fit 30 Dias" style="object-position:right center;">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag bonus">Bonus 4</span>
+                        <h3>Cardapio Fit 30 Dias &#8212; 1.400 a 1.600 kcal</h3>
+                        <p>30 dias de cardapio com contagem calorica, tabela nutricional completa (kcal, proteina, carboidrato, gordura), tabela de substituicoes inteligentes e acompanhamento de medidas.</p>
+                        <div class="product-value"><span class="original">R$ 67</span> &#8212; <span class="included">Incluso</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PREVIEW ===== -->
+    <section class="preview-section text-center">
+        <div class="container">
+            <span class="section-label fade-in">Espia so</span>
+            <h2 class="section-title fade-in">Veja o que tem <span style="color:var(--primary);">dentro</span> do material</h2>
+            <p class="section-subtitle fade-in">Conteudo real. Sem enrolacao. Direto ao ponto.</p>
+
+            <div class="preview-grid">
+                <div class="preview-card fade-in">
+                    <div class="preview-card-img">
+                        <img src="images/mockup-ebook-principal.png" alt="Paginas do e-book Congela Tudo">
+                    </div>
+                    <div class="preview-card-caption">60+ receitas com modo de preparo detalhado</div>
+                </div>
+                <div class="preview-card fade-in">
+                    <div class="preview-card-img">
+                        <img src="images/mockup-order-bumps.png" alt="Cardapio semanal e lista de compras">
+                    </div>
+                    <div class="preview-card-caption">Cardapios prontos + lista de compras completa</div>
+                </div>
+                <div class="preview-card fade-in">
+                    <div class="preview-card-img">
+                        <img src="images/foto-freezer-organizado.png" alt="Freezer organizado com marmitas">
+                    </div>
+                    <div class="preview-card-caption">Freezer organizado: o resultado do metodo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOCIAL PROOF ===== -->
+    <section class="social-proof text-center">
+        <div class="container">
+            <span class="section-label fade-in" style="color:var(--accent);">Prova social</span>
+            <h2 class="section-title fade-in" style="color:var(--white);">Os numeros nao mentem:</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">61%</div>
+                    <div class="stat-label">dos brasileiros ja consomem comida congelada regularmente</div>
+                    <div class="stat-source">Fonte: ABIA / Euromonitor</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">R$ 800</div>
+                    <div class="stat-label">economia media mensal ao trocar delivery por comida congelada caseira</div>
+                    <div class="stat-source">Comparativo: 30 dias delivery vs meal prep</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">3,23%</div>
+                    <div class="stat-label">crescimento anual do mercado de congelados no Brasil</div>
+                    <div class="stat-source">Fonte: Mordor Intelligence</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">4-5h</div>
+                    <div class="stat-label">tempo medio de preparo para toda a semana no Metodo Congela Tudo</div>
+                    <div class="stat-source">Baseado no cronograma do e-book</div>
+                </div>
+            </div>
+
+            <h2 class="testimonials-heading fade-in">O que nossos alunos dizem:</h2>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">M</div>
+                        <div>
+                            <div class="testimonial-name">Mariana Silva</div>
+                            <div class="testimonial-verified">&#10003; Compradora verificada</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Esse metodo do Congela Tudo <strong>salvou minha semana!</strong> Finalmente consegui organizar minha dieta. Agora eu tenho refeicoes prontas e economizo um tempao durante a semana. Muito obrigada!"
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via WhatsApp</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">J</div>
+                        <div>
+                            <div class="testimonial-name">Juliana Martins</div>
+                            <div class="testimonial-verified">&#10003; Compradora verificada</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Adorei o e-book Congela Tudo! Economizei tanto tempo na cozinha essa semana! <strong>O metodo de 1 dia funciona mesmo!</strong> Consegui preparar todas as minhas refeicoes e agora e so pegar e aquecer. Tudo organizado, ja porcionado. <strong>Amei demais!</strong>"
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via WhatsApp</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">L</div>
+                        <div>
+                            <div class="testimonial-name">Lucas Mendes</div>
+                            <div class="testimonial-verified">&#10003; Comprador verificado</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Essa estrategia de organizar as refeicoes <strong>salvou meu dia a dia!</strong> Finalmente consegui ter mais tempo para mim. Agora eu consigo planejar minhas refeicoes e economizar muito tempo durante a semana."
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via WhatsApp</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">J</div>
+                        <div>
+                            <div class="testimonial-name">Juliana Costa</div>
+                            <div class="testimonial-verified">&#10003; Compradora verificada</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Esse metodo salvou minha semana! Finalmente consegui organizar minha dieta. <strong>Agora eu tenho refeicoes prontas e economizo um tempao.</strong> Meu freezer ficou lindo, tudo etiquetado e porcionado!"
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via WhatsApp</div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">J</div>
+                        <div>
+                            <div class="testimonial-name">Juliana Oliveira</div>
+                            <div class="testimonial-verified">&#10003; Compradora verificada</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Esse metodo do Congela Tudo salvou minha semana! Finalmente consegui organizar minha dieta. Agora eu tenho <strong>refeicoes prontas e economizo um tempao</strong> durante a semana!"
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via WhatsApp</div>
+                </div>
+
+                <div class="testimonial-card community fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar whatsapp">&#9993;</div>
+                        <div>
+                            <div class="testimonial-name">Grupo Congela Tudo</div>
+                            <div class="testimonial-verified">&#10003; Depoimento da comunidade</div>
+                        </div>
+                    </div>
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="testimonial-text">
+                        "Tem sido incrivel! Consegui organizar minha rotina, economizar tempo na cozinha e ainda ter refeicoes deliciosas e sempre prontas. <strong>O metodo Congela Tudo funciona mesmo!</strong> Muito obrigada pelo metodo, <strong>valeu cada centavo!</strong>"
+                    </div>
+                    <div class="testimonial-whatsapp">&#128172; via Grupo WhatsApp</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing text-center" id="preco">
+        <div class="container">
+            <span class="section-label fade-in">Investimento</span>
+            <h2 class="section-title fade-in">Quanto vale <span style="color:var(--primary);">comer bem</span> todo dia?</h2>
+            <p class="section-subtitle fade-in">Vamos fazer a conta juntos:</p>
+
+            <div class="price-anchor-list fade-in">
+                <div class="price-anchor-item">
+                    <span class="item-name">E-book Congela Tudo (60+ receitas)</span>
+                    <span class="item-value">R$ 97</span>
+                </div>
+                <div class="price-anchor-item">
+                    <span class="item-name">Check-list de Congelamento</span>
+                    <span class="item-value">R$ 29</span>
+                </div>
+                <div class="price-anchor-item">
+                    <span class="item-name">Planner Semanal + Lista de Compras</span>
+                    <span class="item-value">R$ 39</span>
+                </div>
+                <div class="price-anchor-item">
+                    <span class="item-name">Pack Air Fryer (30 receitas)</span>
+                    <span class="item-value">R$ 47</span>
+                </div>
+                <div class="price-anchor-item">
+                    <span class="item-name">Cardapio Fit 30 Dias</span>
+                    <span class="item-value">R$ 67</span>
+                </div>
+            </div>
+
+            <div class="price-total-line fade-in">
+                <span>Valor total separado:</span>
+                <span class="total-value">R$ 279</span>
+            </div>
+
+            <div class="price-box fade-in">
+                <div class="discount-badge">90% OFF</div>
+                <div class="from-price">De <span>R$ 279</span> por apenas:</div>
+                <div class="final-price">
+                    <span class="currency">R$</span>
+                    <span class="amount">27</span>
+                </div>
+                <div class="installment">ou 3x de R$ 9,66 no cartao</div>
+                <a href="#" class="btn-primary" id="cta-pricing">QUERO ACESSO AGORA</a>
+                <div class="security-badges">
+                    <span class="badge">&#128274; Pagamento Seguro</span>
+                    <span class="badge">&#128241; Acesso Imediato</span>
+                    <span class="badge">&#10004; Garantia 7 Dias</span>
+                </div>
+            </div>
+
+            <p class="price-compare-text fade-in">
+                Isso e <strong>menos que 1 delivery</strong>. Um. Unico. Delivery.<br>
+                Com o Congela Tudo, voce economiza o equivalente a <strong>44 deliveries por mes</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== GUARANTEE ===== -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-box fade-in">
+                <div class="guarantee-seal">
+                    <span class="days">7</span>
+                    <span class="text">dias</span>
+                    <span class="text">garantia</span>
+                </div>
+                <div class="guarantee-content">
+                    <h3>Garantia Incondicional de 7 Dias</h3>
+                    <p>
+                        Compre agora, explore todo o material, teste as receitas, use o metodo no domingo.
+                        Se em ate 7 dias voce sentir que o Congela Tudo nao valeu cada centavo,
+                        basta enviar um e-mail e devolvemos <strong>100% do seu dinheiro</strong>. Sem perguntas,
+                        sem burocracia, sem complicacao. O risco e todo nosso.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq text-center">
+        <div class="container">
+            <span class="section-label fade-in">Duvidas</span>
+            <h2 class="section-title fade-in">Perguntas Frequentes</h2>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Recebo o material como?</div>
+                    <div class="faq-answer">
+                        <p>Tudo digital. Apos a compra, voce recebe acesso imediato por e-mail. Sao PDFs que voce pode ler no celular, tablet, computador ou imprimir. Sem esperar entrega.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Nao sei cozinhar. Consigo seguir?</div>
+                    <div class="faq-answer">
+                        <p>Sim. O metodo foi criado para iniciantes. Cada receita tem passo a passo detalhado, sem termos complicados. Se voce sabe ligar um fogao, consegue fazer.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">As receitas sao saudaveis?</div>
+                    <div class="faq-answer">
+                        <p>Comida caseira, sem conservantes e sem excesso de sodio. Muito mais saudavel que qualquer delivery. O cardapio fit tem contagem calorica completa para quem quer emagrecer.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Preciso de freezer grande?</div>
+                    <div class="faq-answer">
+                        <p>Nao. O metodo funciona com o congelador da sua geladeira normal. Claro, quanto mais espaco melhor, mas da pra comecar com o que voce ja tem.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Quanto tempo leva pra preparar tudo?</div>
+                    <div class="faq-answer">
+                        <p>Entre 4 e 5 horas num domingo. O cronograma hora a hora mostra exatamente o que fazer em cada momento. Depois disso, e so descongelar e comer a semana inteira.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">A comida congelada nao perde o sabor?</div>
+                    <div class="faq-answer">
+                        <p>Nao quando feita do jeito certo. O e-book ensina tecnicas de congelamento que preservam sabor, textura e nutrientes. Voce vai se surpreender com a qualidade.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso pedir reembolso?</div>
+                    <div class="faq-answer">
+                        <p>Sim. Garantia incondicional de 7 dias. Se nao gostar por qualquer motivo, devolvemos 100% do valor. Sem perguntas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Funciona pra familia grande?</div>
+                    <div class="faq-answer">
+                        <p>Sim. As receitas indicam rendimento e sao faceis de multiplicar. O cardapio "familia" foi feito pensando em casal com filhos. E so ajustar as quantidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta text-center">
+        <div class="container">
+            <h2 class="fade-in">Chega de <span style="text-decoration:underline;text-decoration-color:var(--primary);">delivery caro</span> e<br>comida sem qualidade.</h2>
+            <p class="fade-in">Comece hoje. Cozinhe 1 domingo. Coma bem a semana inteira. Economize R$800+ por mes.</p>
+            <a href="#preco" class="btn-white fade-in">QUERO MEU ACESSO POR R$27</a>
+            <p class="urgency-text fade-in">Oferta por tempo limitado. Preco pode aumentar sem aviso.</p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>Congela Tudo &copy; 2024. Todos os direitos reservados.</p>
+            <p style="margin-top:8px;">
+                <a href="#">Termos de Uso</a> &nbsp;|&nbsp; <a href="#">Politica de Privacidade</a> &nbsp;|&nbsp; <a href="#">Contato</a>
+            </p>
+            <p style="margin-top:12px;font-size:11px;opacity:0.4;">
+                Este produto nao garante resultados especificos. Resultados podem variar de pessoa para pessoa.
+                As informacoes contidas neste material sao de carater educacional e nao substituem orientacao profissional.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== PURCHASE NOTIFICATION POPUP ===== -->
+    <div class="purchase-popup" id="purchase-popup">
+        <div class="popup-icon">&#10004;</div>
+        <div class="popup-text">
+            <span class="popup-name" id="popup-name">Maria S.</span> de <span class="popup-location" id="popup-location">Sao Paulo, SP</span>
+            <br>acabou de comprar o Congela Tudo
+            <br><span class="popup-time" id="popup-time">ha 2 minutos</span>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Purchase notification popup
+        const names = [
+            'Maria S.', 'Ana P.', 'Juliana M.', 'Fernanda L.', 'Camila R.',
+            'Bruna C.', 'Patricia A.', 'Carla D.', 'Luciana F.', 'Renata B.',
+            'Amanda G.', 'Larissa V.', 'Tatiane O.', 'Daniela N.', 'Priscila H.',
+            'Roberto M.', 'Carlos A.', 'Lucas S.', 'Pedro H.', 'Rafael L.',
+            'Marcos V.', 'Andre P.', 'Felipe R.', 'Gustavo C.', 'Diego F.'
+        ];
+        const locations = [
+            'Sao Paulo, SP', 'Rio de Janeiro, RJ', 'Belo Horizonte, MG',
+            'Curitiba, PR', 'Porto Alegre, RS', 'Salvador, BA',
+            'Brasilia, DF', 'Recife, PE', 'Fortaleza, CE',
+            'Goiania, GO', 'Manaus, AM', 'Campinas, SP',
+            'Sao Luis, MA', 'Maceio, AL', 'Florianopolis, SC',
+            'Natal, RN', 'Campo Grande, MS', 'Vitoria, ES'
+        ];
+        const timeAgo = ['agora mesmo', 'ha 1 minuto', 'ha 2 minutos', 'ha 3 minutos', 'ha 5 minutos', 'ha 8 minutos'];
+
+        const popup = document.getElementById('purchase-popup');
+        const popupName = document.getElementById('popup-name');
+        const popupLocation = document.getElementById('popup-location');
+        const popupTime = document.getElementById('popup-time');
+
+        function showPurchasePopup() {
+            popupName.textContent = names[Math.floor(Math.random() * names.length)];
+            popupLocation.textContent = locations[Math.floor(Math.random() * locations.length)];
+            popupTime.textContent = timeAgo[Math.floor(Math.random() * timeAgo.length)];
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 5000);
+        }
+        setTimeout(showPurchasePopup, 8000);
+        setInterval(showPurchasePopup, Math.floor(Math.random() * 10000) + 15000);
+
+        // Visitor counter
+        const viewerCount = document.getElementById('viewer-count');
+        let currentViewers = Math.floor(Math.random() * 20) + 35;
+        viewerCount.textContent = currentViewers;
+        setInterval(() => {
+            currentViewers = Math.max(25, Math.min(70, currentViewers + Math.floor(Math.random() * 7) - 3));
+            viewerCount.textContent = currentViewers;
+        }, 5000);
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const wasActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!wasActive) item.classList.add('active');
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+</html>
