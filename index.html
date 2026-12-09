@@ -1479,73 +1479,81 @@
             color: #fff;
         }
         .testimonial-carousel {
+            --car-pad: 0px;
             position: relative;
-            max-width: 960px;
+            max-width: 1080px;
             margin: 0 auto;
+            padding: 0 var(--car-pad);
+        }
+        /* O recorte fica aqui, e nao no bloco com padding: assim o proximo print nao
+           vaza para a faixa lateral das setas. O respiro vertical (compensado pela
+           margem negativa) deixa passar a elevacao e a sombra do hover. */
+        .carousel-viewport {
             overflow: hidden;
-            padding: 0 56px;
+            padding: 24px 0;
+            margin: -24px 0;
         }
         .carousel-track {
             display: flex;
-            transition: transform .5s cubic-bezier(.4,0,.2,1);
+            align-items: flex-start;
+            transition: transform .6s var(--ease-out);
         }
         .carousel-slide {
-            flex: 0 0 calc(33.333%);
-            padding: 0 10px;
+            flex: 0 0 50%;
+            padding: 0 clamp(8px, 1.4vw, 16px);
             box-sizing: border-box;
         }
+        /* Proporcao fixa 9:16: iguala a altura dos 7 prints, que tem proporcoes diferentes. */
         .carousel-slide img {
             width: 100%;
-            height: auto;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            object-position: top center;
             display: block;
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0,0,0,.35);
-            border: 2px solid rgba(255,255,255,.08);
-            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+            border-radius: 24px;
+            background: var(--freezer-2);
+            border: 1px solid rgba(255, 255, 255, .1);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, .14),
+                0 2px 4px rgba(0, 0, 0, .3),
+                0 28px 52px -20px rgba(0, 0, 0, .75);
+            transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .35s;
         }
-        .carousel-slide img:hover {
-            transform: scale(1.03);
-            box-shadow: 0 12px 40px rgba(0,0,0,.5);
-            border-color: rgba(52,211,153,.3);
-        }
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: rgba(232,93,42,.9);
-            border: 2px solid rgba(255,255,255,.15);
-            color: #fff;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: background .3s, transform .3s;
-            backdrop-filter: blur(8px);
-        }
-        .carousel-btn:hover { background: var(--primary); transform: translateY(-50%) scale(1.12); }
-        .carousel-btn.prev { left: 0; }
-        .carousel-btn.next { right: 0; }
         .carousel-dots {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            align-items: center;
+            gap: 8px;
             margin-top: 28px;
         }
         .carousel-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.18);
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .22);
             border: none;
             cursor: pointer;
-            transition: background .3s, transform .3s;
+            transition: width .45s var(--ease-out), background .3s;
         }
-        .carousel-dot.active { background: var(--primary); transform: scale(1.35); box-shadow: 0 0 12px rgba(232,93,42,.5); }
+        .carousel-dot:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+        .carousel-dot.active {
+            width: 28px;
+            background: var(--mint);
+            box-shadow: 0 0 14px rgba(110, 231, 183, .45);
+        }
+        /* Hover so em ponteiro fino: no toque o :hover fica grudado depois do tap. */
+        @media (hover: hover) {
+            .carousel-slide img:hover {
+                transform: translateY(-5px);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, .18),
+                    0 2px 4px rgba(0, 0, 0, .3),
+                    0 36px 60px -22px rgba(0, 0, 0, .85);
+                border-color: rgba(110, 231, 183, .4);
+            }
+            .carousel-dot:not(.active):hover { background: rgba(255, 255, 255, .42); }
+        }
 
         /* ===== PREÇO ===== */
         .price-anchor-list, .price-total-line {
@@ -2259,10 +2267,11 @@
             .stat-label { font-size: 13px; }
             .stat-label { margin-bottom: 10px; }
             .stat-source { padding-top: 10px; font-size: 11.5px; }
-            .testimonial-carousel { padding: 0 44px; }
-            .carousel-btn { width: 38px; height: 38px; font-size: 16px; }
-            .carousel-dots { gap: 8px; margin-top: 20px; }
-            .carousel-dot { width: 10px; height: 10px; }
+            .carousel-viewport { padding: 16px 0; margin: -16px 0; }
+            .carousel-slide { padding: 0 8px; }
+            .carousel-dots { gap: 7px; margin-top: 22px; }
+            .carousel-dot { width: 7px; height: 7px; }
+            .carousel-dot.active { width: 24px; }
 
             .price-anchor-list { padding: 30px 20px 8px; }
             .price-anchor-item { font-size: 14.5px; gap: 8px; }
@@ -2769,17 +2778,17 @@
             <h2 class="testimonials-heading fade-in">O que nossos alunos dizem:</h2>
 
             <div class="testimonial-carousel fade-in">
-                <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+                <div class="carousel-viewport">
                 <div class="carousel-track" id="carouselTrack">
-                    <div class="carousel-slide"><img src="images/depoimento-1.webp" alt="Depoimento Mariana Silva" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-2.webp" alt="Depoimento Juliana Martins" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-3.webp" alt="Depoimento Juliana Costa" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-4.webp" alt="Depoimento Comunidade Congela Tudo" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-5.webp" alt="Depoimento Juliana Oliveira" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-6.webp" alt="Depoimento Lucas Mendes" loading="lazy"></div>
-                    <div class="carousel-slide"><img src="images/depoimento-7.webp" alt="Depoimento Mariana Costa" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-1.webp" alt="Depoimento Mariana Silva" width="1125" height="2000" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-2.webp" alt="Depoimento Juliana Martins" width="768" height="1360" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-3.webp" alt="Depoimento Juliana Costa" width="1125" height="2000" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-4.webp" alt="Depoimento Comunidade Congela Tudo" width="880" height="1184" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-5.webp" alt="Depoimento Juliana Oliveira" width="1125" height="2000" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-6.webp" alt="Depoimento Lucas Mendes" width="1125" height="2000" loading="lazy" decoding="async"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-7.webp" alt="Depoimento Mariana Costa" width="1125" height="2000" loading="lazy" decoding="async"></div>
                 </div>
-                <button class="carousel-btn next" aria-label="Próximo">&#10095;</button>
+                </div>
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
         </div>
@@ -3470,14 +3479,21 @@
             if (!track || !dotsC) return;
             const slides = track.querySelectorAll('.carousel-slide');
             const total = slides.length;
-            let perView = 3;
+            const box = track.closest('.testimonial-carousel');
+            // .fx so entra no <html> quando o usuario nao pediu prefers-reduced-motion.
+            const motionOK = document.documentElement.classList.contains('fx');
+            let perView = 2;
             let current = 0;
             let autoTimer;
 
             function getPerView() {
-                if (window.innerWidth < 640) return 1;
-                if (window.innerWidth < 900) return 2;
-                return 3;
+                return window.innerWidth < 640 ? 1 : 2;
+            }
+
+            /* Largura do slide em %, separada do contador de indice: no celular fica em 88%
+               para o proximo print aparecer na lateral e indicar que da para deslizar. */
+            function getBasis() {
+                return perView === 1 ? 88 : 50;
             }
 
             function maxIndex() { return Math.max(0, total - perView); }
@@ -3495,7 +3511,9 @@
             }
 
             function move() {
-                const pct = -(current * (100 / perView));
+                const basis = getBasis();
+                // Trava para o ultimo print encostar na borda direita em vez de deixar vao.
+                const pct = -Math.min(current * basis, Math.max(0, total * basis - 100));
                 track.style.transform = 'translateX(' + pct + '%)';
                 dotsC.querySelectorAll('.carousel-dot').forEach((d, i) => {
                     d.classList.toggle('active', i === current);
@@ -3511,17 +3529,16 @@
             function next() { goTo(current >= maxIndex() ? 0 : current + 1); }
             function prev() { goTo(current <= 0 ? maxIndex() : current - 1); }
 
-            track.closest('.testimonial-carousel').querySelector('.prev').addEventListener('click', prev);
-            track.closest('.testimonial-carousel').querySelector('.next').addEventListener('click', next);
-
             function resetAuto() {
                 clearInterval(autoTimer);
-                autoTimer = setInterval(next, 4000);
+                if (!motionOK) return;
+                autoTimer = setInterval(next, 2600);
             }
 
             function init() {
                 perView = getPerView();
-                slides.forEach(s => { s.style.flex = '0 0 ' + (100 / perView) + '%'; });
+                const basis = getBasis();
+                slides.forEach(s => { s.style.flex = '0 0 ' + basis + '%'; });
                 if (current > maxIndex()) current = maxIndex();
                 buildDots();
                 move();
@@ -3530,6 +3547,19 @@
 
             init();
             window.addEventListener('resize', init);
+
+            if (!motionOK) track.style.transition = 'none';
+
+            /* Print fora da area visivel so carregaria no meio da troca. Carrega todos
+               quando o carrossel se aproxima. Mesmo padrao do safe('gallery') da galeria. */
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(entries => {
+                    if (!entries.some(entry => entry.isIntersecting)) return;
+                    io.disconnect();
+                    track.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+                }, { rootMargin: '900px 0px' });
+                io.observe(box);
+            }
 
             let startX = 0;
             track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; clearInterval(autoTimer); }, { passive: true });
