@@ -1478,93 +1478,74 @@
             letter-spacing: -.022em;
             color: #fff;
         }
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            align-items: start;
-            gap: 18px;
-            text-align: left;
+        .testimonial-carousel {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 0 56px;
         }
-        .testimonial-card {
-            --ty: 0px;
-            padding: 22px 22px 16px;
-            transform: translateY(var(--ty));
+        .carousel-track {
+            display: flex;
+            transition: transform .5s cubic-bezier(.4,0,.2,1);
         }
-        /* aspas decorativas */
-        .testimonial-card::after {
-            content: '\201D';
+        .carousel-slide {
+            flex: 0 0 calc(33.333%);
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.35);
+            border: 2px solid rgba(255,255,255,.08);
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+        .carousel-slide img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 40px rgba(0,0,0,.5);
+            border-color: rgba(52,211,153,.3);
+        }
+        .carousel-btn {
             position: absolute;
-            top: 4px;
-            right: 18px;
-            font-family: var(--font-serif);
-            font-size: 110px;
-            line-height: 1;
-            color: rgba(255, 255, 255, .07);
-            pointer-events: none;
-        }
-        .testimonial-header { display: flex; align-items: center; gap: 12px; }
-        .testimonial-avatar {
-            display: grid;
-            place-items: center;
-            flex: none;
+            top: 50%;
+            transform: translateY(-50%);
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 19px;
+            background: rgba(232,93,42,.9);
+            border: 2px solid rgba(255,255,255,.15);
             color: #fff;
-            background: linear-gradient(145deg, #F0652D, #B93A0E);
-            box-shadow: 0 0 0 2px rgba(255, 255, 255, .14), 0 8px 16px -6px rgba(0, 0, 0, .6);
-        }
-        .testimonial-card:nth-child(2) .testimonial-avatar { background: linear-gradient(145deg, #8B5CF6, #5B2BC0); }
-        .testimonial-card:nth-child(3) .testimonial-avatar { background: linear-gradient(145deg, #3B9BEA, #1856A8); }
-        .testimonial-card:nth-child(4) .testimonial-avatar { background: linear-gradient(145deg, #F2A93B, #C9730A); }
-        .testimonial-card:nth-child(5) .testimonial-avatar { background: linear-gradient(145deg, #EC5C8E, #B42760); }
-        .testimonial-avatar.whatsapp { font-size: 21px; background: linear-gradient(145deg, #34D399, #128C4B); }
-        .testimonial-name { font-size: 15.5px; font-weight: 700; line-height: 1.25; color: #fff; }
-        .testimonial-verified {
+            font-size: 20px;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 5px;
-            margin-top: 2px;
-            font-size: 12.5px;
-            font-weight: 500;
-            color: var(--mint);
+            justify-content: center;
+            z-index: 10;
+            transition: background .3s, transform .3s;
+            backdrop-filter: blur(8px);
         }
-        .testimonial-verified .ico { width: 14px; height: 14px; stroke-width: 3; }
-        .stars {
-            width: max-content;
-            margin: 14px 0 10px;
-            font-size: 16px;
-            line-height: 1;
-            letter-spacing: 3px;
-            color: var(--amber);
-            text-shadow: 0 0 14px rgba(255, 179, 0, .5);
-        }
-        .fx .stars { transition: clip-path 1s var(--ease-out) calc(var(--d, 0ms) + 350ms); clip-path: inset(-6px -6px -6px -6px); }
-        .fx .testimonial-card:not(.visible) .stars { clip-path: inset(-6px 100% -6px -6px); }
-        .testimonial-text { font-size: 15px; line-height: 1.62; color: var(--on-dark); }
-        .testimonial-text strong {
-            font-weight: 600;
-            color: #fff;
-            background: linear-gradient(transparent 62%, rgba(255, 179, 0, .3) 62%);
-        }
-        .testimonial-whatsapp {
+        .carousel-btn:hover { background: var(--primary); transform: translateY(-50%) scale(1.12); }
+        .carousel-btn.prev { left: 0; }
+        .carousel-btn.next { right: 0; }
+        .carousel-dots {
             display: flex;
-            align-items: center;
-            gap: 7px;
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, .09);
-            font-size: 12.5px;
-            color: var(--on-dark-2);
+            justify-content: center;
+            gap: 10px;
+            margin-top: 28px;
         }
-        .testimonial-whatsapp .ico { width: 15px; height: 15px; color: #4ADE80; }
-        .testimonial-card.community {
-            border-color: rgba(52, 211, 153, .4);
-            background: linear-gradient(180deg, rgba(52, 211, 153, .16), rgba(52, 211, 153, .04));
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.18);
+            border: none;
+            cursor: pointer;
+            transition: background .3s, transform .3s;
         }
+        .carousel-dot.active { background: var(--primary); transform: scale(1.35); box-shadow: 0 0 12px rgba(232,93,42,.5); }
 
         /* ===== PREÇO ===== */
         .price-anchor-list, .price-total-line {
@@ -2278,9 +2259,10 @@
             .stat-label { font-size: 13px; }
             .stat-label { margin-bottom: 10px; }
             .stat-source { padding-top: 10px; font-size: 11.5px; }
-            .testimonials-grid { grid-template-columns: 1fr; gap: 12px; }
-            .testimonial-card { padding: 18px 18px 14px; border-radius: 20px; }
-            .stars { margin: 12px 0 8px; }
+            .testimonial-carousel { padding: 0 44px; }
+            .carousel-btn { width: 38px; height: 38px; font-size: 16px; }
+            .carousel-dots { gap: 8px; margin-top: 20px; }
+            .carousel-dot { width: 10px; height: 10px; }
 
             .price-anchor-list { padding: 30px 20px 8px; }
             .price-anchor-item { font-size: 14.5px; gap: 8px; }
@@ -2786,96 +2768,19 @@
 
             <h2 class="testimonials-heading fade-in">O que nossos alunos dizem:</h2>
 
-            <div class="testimonials-grid">
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">M</div>
-                        <div>
-                            <div class="testimonial-name">Mariana Silva</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Compradora verificada</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Esse método do Congela Tudo <strong>salvou minha semana!</strong> Finalmente consegui organizar minha dieta. Agora eu tenho refeições prontas e economizo um tempão durante a semana. Muito obrigada!"
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via WhatsApp</div>
+            <div class="testimonial-carousel fade-in">
+                <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide"><img src="images/depoimento-1.webp" alt="Depoimento Mariana Silva" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-2.webp" alt="Depoimento Juliana Martins" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-3.webp" alt="Depoimento Juliana Costa" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-4.webp" alt="Depoimento Comunidade Congela Tudo" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-5.webp" alt="Depoimento Juliana Oliveira" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-6.webp" alt="Depoimento Lucas Mendes" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="images/depoimento-7.webp" alt="Depoimento Mariana Costa" loading="lazy"></div>
                 </div>
-
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">J</div>
-                        <div>
-                            <div class="testimonial-name">Juliana Martins</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Compradora verificada</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Adorei o e-book Congela Tudo! Economizei tanto tempo na cozinha essa semana! <strong>O método de 1 dia funciona mesmo!</strong> Consegui preparar todas as minhas refeições e agora é só pegar e aquecer. Tudo organizado, já porcionado. <strong>Amei demais!</strong>"
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via WhatsApp</div>
-                </div>
-
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">L</div>
-                        <div>
-                            <div class="testimonial-name">Lucas Mendes</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Comprador verificado</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Essa estratégia de organizar as refeições <strong>salvou meu dia a dia!</strong> Finalmente consegui ter mais tempo para mim. Agora eu consigo planejar minhas refeições e economizar muito tempo durante a semana."
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via WhatsApp</div>
-                </div>
-
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">J</div>
-                        <div>
-                            <div class="testimonial-name">Juliana Costa</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Compradora verificada</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Esse método salvou minha semana! Finalmente consegui organizar minha dieta. <strong>Agora eu tenho refeições prontas e economizo um tempão.</strong> Meu freezer ficou lindo, tudo etiquetado e porcionado!"
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via WhatsApp</div>
-                </div>
-
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">J</div>
-                        <div>
-                            <div class="testimonial-name">Juliana Oliveira</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Compradora verificada</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Esse método do Congela Tudo salvou minha semana! Finalmente consegui organizar minha dieta. Agora eu tenho <strong>refeições prontas e economizo um tempão</strong> durante a semana!"
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via WhatsApp</div>
-                </div>
-
-                <div class="testimonial-card community fade-in">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></div>
-                        <div>
-                            <div class="testimonial-name">Grupo Congela Tudo</div>
-                            <div class="testimonial-verified"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Depoimento da comunidade</div>
-                        </div>
-                    </div>
-                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="testimonial-text">
-                        "Tem sido incrível! Consegui organizar minha rotina, economizar tempo na cozinha e ainda ter refeições deliciosas e sempre prontas. <strong>O método Congela Tudo funciona mesmo!</strong> Muito obrigada pelo método, <strong>valeu cada centavo!</strong>"
-                    </div>
-                    <div class="testimonial-whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> via Grupo WhatsApp</div>
-                </div>
+                <button class="carousel-btn next" aria-label="Próximo">&#10095;</button>
+                <div class="carousel-dots" id="carouselDots"></div>
             </div>
         </div>
     </section>
@@ -3555,6 +3460,84 @@
                     });
                 }
             });
+        })();
+    </script>
+
+    <script>
+        (function(){
+            const track = document.getElementById('carouselTrack');
+            const dotsC = document.getElementById('carouselDots');
+            if (!track || !dotsC) return;
+            const slides = track.querySelectorAll('.carousel-slide');
+            const total = slides.length;
+            let perView = 3;
+            let current = 0;
+            let autoTimer;
+
+            function getPerView() {
+                if (window.innerWidth < 640) return 1;
+                if (window.innerWidth < 900) return 2;
+                return 3;
+            }
+
+            function maxIndex() { return Math.max(0, total - perView); }
+
+            function buildDots() {
+                dotsC.innerHTML = '';
+                const count = maxIndex() + 1;
+                for (let i = 0; i < count; i++) {
+                    const d = document.createElement('button');
+                    d.className = 'carousel-dot' + (i === current ? ' active' : '');
+                    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+                    d.addEventListener('click', () => goTo(i));
+                    dotsC.appendChild(d);
+                }
+            }
+
+            function move() {
+                const pct = -(current * (100 / perView));
+                track.style.transform = 'translateX(' + pct + '%)';
+                dotsC.querySelectorAll('.carousel-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === current);
+                });
+            }
+
+            function goTo(i) {
+                current = Math.max(0, Math.min(i, maxIndex()));
+                move();
+                resetAuto();
+            }
+
+            function next() { goTo(current >= maxIndex() ? 0 : current + 1); }
+            function prev() { goTo(current <= 0 ? maxIndex() : current - 1); }
+
+            track.closest('.testimonial-carousel').querySelector('.prev').addEventListener('click', prev);
+            track.closest('.testimonial-carousel').querySelector('.next').addEventListener('click', next);
+
+            function resetAuto() {
+                clearInterval(autoTimer);
+                autoTimer = setInterval(next, 4000);
+            }
+
+            function init() {
+                perView = getPerView();
+                slides.forEach(s => { s.style.flex = '0 0 ' + (100 / perView) + '%'; });
+                if (current > maxIndex()) current = maxIndex();
+                buildDots();
+                move();
+                resetAuto();
+            }
+
+            init();
+            window.addEventListener('resize', init);
+
+            let startX = 0;
+            track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; clearInterval(autoTimer); }, { passive: true });
+            track.addEventListener('touchend', e => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) diff > 0 ? next() : prev();
+                resetAuto();
+            }, { passive: true });
         })();
     </script>
 
