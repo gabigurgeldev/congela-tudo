@@ -2844,7 +2844,7 @@
                     <span class="amount">27</span>
                 </div>
                 <div class="installment">ou 3x de R$ 9,66 no cartão</div>
-                <a href="#" class="btn-primary" id="cta-pricing">QUERO ACESSO AGORA</a>
+                <a href="https://pay.cakto.com.br/wzd9545_1432907" class="btn-primary" id="cta-pricing">QUERO ACESSO AGORA</a>
                 <div class="security-badges">
                     <span class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> Pagamento Seguro</span>
                     <span class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> Acesso Imediato</span>
@@ -3568,6 +3568,20 @@
                 if (Math.abs(diff) > 40) diff > 0 ? next() : prev();
                 resetAuto();
             }, { passive: true });
+        })();
+    </script>
+
+    <script>
+        /* Checkout: leva os parametros de campanha (UTMs, fbclid etc.) da URL da pagina para o link de compra. */
+        (function () {
+            var cta = document.getElementById('cta-pricing');
+            if (!cta || !window.URLSearchParams) return;
+            var entrada = new URLSearchParams(window.location.search);
+            var destino = new URL(cta.href);
+            entrada.forEach(function (valor, chave) {
+                if (/^(utm_[a-z_]+|fbclid|gclid|ttclid|src|sck)$/i.test(chave)) destino.searchParams.set(chave, valor);
+            });
+            cta.href = destino.toString();
         })();
     </script>
 
